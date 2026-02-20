@@ -1,10 +1,14 @@
-import {} from 'react';
+import { useContext } from 'react';
+import { UserContext} from '../../context/UserContext';
+import SidebarNavigation from '../../components/dashboard-layout/sidebar-navigation/SidebarNavigation';
 
 const DashboardScreen = () => {
+    const { user } = useContext(UserContext);
+
     return (
         <div className='dashboard-container'>
-            <h1>Welcome to the Dashboard!</h1>
-            <p>This is a protected area of the application.</p>
+            <h1>Welcome to the Dashboard {user?.username}!</h1>
+            <SidebarNavigation />
         </div>
     )
 }

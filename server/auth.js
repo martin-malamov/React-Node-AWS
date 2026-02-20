@@ -38,14 +38,14 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'POST' && pathname === '/register') {
     try {
-      const { email, password } = await parseBody(req);
+      const { email, password, username } = await parseBody(req);
       if (users[email]) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ message: 'User already exists' }));
       }
 
       const hashedPassword = crypto.createHash('sha256').update(password).digest('hex');
-      users[email] = { email, password: hashedPassword };
+      users[email] = { email, password: hashedPassword, username };
 
       res.writeHead(201, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ message: 'User registered successfully' }));
@@ -66,7 +66,7 @@ const server = http.createServer(async (req, res) => {
       const token = jwt.sign({ email }, SECRET_KEY, { expiresIn: '1h' });
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ message: 'Login successful', token }));
+      res.end(JSON.stringify({ message: 'Login successful', token, username: users[email].username }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ message: 'Internal server error' }));

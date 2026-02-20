@@ -1,5 +1,6 @@
-import { useState , SubmitEvent} from 'react';
+import { useState , SubmitEvent, createContext, useContext} from 'react';
 import { useNavigate } from 'react-router-dom';
+import { UserContext } from '../../context/UserContext';
 
 interface LoginScreenProps {
   onSwitchToRegister?: () => void;
@@ -9,6 +10,7 @@ const LoginScreen = ({ onSwitchToRegister }: LoginScreenProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+  const { setUser } = useContext(UserContext);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,6 +25,7 @@ const LoginScreen = ({ onSwitchToRegister }: LoginScreenProps) => {
         if(data.token) {
             localStorage.setItem('token', data.token);
             alert(data.message);
+            setUser({ email, username: data.username });
             navigate('/dashboard');
         } else {
             alert(data.message);
