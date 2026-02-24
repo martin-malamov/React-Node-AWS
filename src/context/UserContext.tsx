@@ -7,7 +7,7 @@ interface User {
 
 interface UserContextType {
     user: User | null;
-    setUser: (user: User) => void;
+    setUser: (user: User | null) => void;
 }
 
 export const UserContext = createContext<UserContextType>({

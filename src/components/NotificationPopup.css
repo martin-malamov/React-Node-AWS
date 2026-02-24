@@ -1,0 +1,67 @@
+
+.notification-container {
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	background-color: #333;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 4px;
+	z-index: 1000;
+	/**
+	 * Animation sequence explanation:
+	 * 
+	 * fadeIn: 0.5s
+	 *   - Starts at 0ms
+	 *   - Completes at 500ms
+	 *   - The notification appears smoothly over half a second
+	 * 
+	 * fadeOut: 0.5s 4.5s
+	 *   - Delay: 4.5s (4500ms) - waits before starting
+	 *   - Duration: 0.5s (500ms) - runs from 4500ms to 5000ms
+	 *   - The notification disappears smoothly after being visible for 4 seconds
+	 * 
+	 * Total timeline:
+	 *   0ms - 500ms:   fadeIn animation (notification appears)
+	 *   500ms - 4500ms: notification remains visible (stationary)
+	 *   4500ms - 5000ms: fadeOut animation (notification disappears)
+	 *   5000ms+: notification is hidden
+	 * 
+	 * The 4.5s value represents the delay before the fadeOut begins,
+	 * ensuring the notification stays visible for approximately 4 seconds
+	 * before starting to fade out.
+	 */
+	animation: fadeIn 0.5s, fadeOut 0.5s 4.5s;
+
+	> p {
+		color: white;
+		margin: 0;
+		font-size: 14px;
+	}
+
+	&.success {
+		background-color: #28a745;
+	}
+
+	&.error {
+		background-color: #dc3545;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
